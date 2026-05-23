@@ -1,0 +1,138 @@
+.loader {
+  width: 64px;
+  height: 64px;
+  position: relative;
+  animation: moveup 1.5s ease-in infinite alternate;
+  margin: 0 auto;
+}
+.loader::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  color: #152c61; /* change color */
+  background: currentColor;
+  width: 80px; /* change size */
+  height: 40px;
+  border-radius: 0 0 50px 50px;
+}
+.loader::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 10%;
+  background: #b952b1; /* change color */
+  width: 18px; /* change size */
+  height: 76px;
+  animation: rotate 3s linear infinite alternate-reverse;
+  z-index: 10;
+}
+/* move up and down instead of rotating */
+@keyframes moveup {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes rotate {
+  100% {
+    transform: rotate(180deg); /* change degree */
+  }
+}
+
+/* hovereffect */
+
+.hovereffect {
+  width: 100%;
+  height: 100%;
+  float: left;
+  overflow: hidden;
+  position: relative;
+  text-align: center;
+  cursor: default;
+}
+.hovereffect .overlay {
+  width: 100%;
+  position: absolute;
+  overflow: hidden;
+  left: 0;
+  top: auto;
+  bottom: 0;
+  padding: 1em;
+  height: 4.75em;
+  background: #79fac4;
+  color: #73c0e1;
+  transform: translate3d(0, 100%, 0);
+  visibility: hidden;
+}
+.hovereffect img {
+  display: block;
+  position: relative;
+  transition: transform 0.6s ease;
+  transform-style: preserve-3d;
+}
+
+.hovereffect:hover img {
+  transform: rotateY(180deg) translateY(-5px); /*change rotate Y value*/
+}
+
+.hovereffect h2 {
+  text-transform: uppercase;
+  font-weight: lighter; /*chang font weight*/
+  color: #fff;
+  text-align: center;
+  position: relative;
+  font-size: 27px;
+  padding: 10px;
+  background: rgba(67, 153, 181, 0.6); /*change color background*/
+  margin: 0px;
+  display: inline-block; /* change display */
+}
+
+.hovereffect h2,
+.hovereffect p.icon-links a {
+  -webkit-transition: -webkit-transform 0.35s;
+  transition: transform 0.35s;
+  -webkit-transform: translate3d(
+    200%,
+    0,
+    0
+  ); /*change translate3d value from move up appear from left to right*/
+  transform: translate3d(-200%, 0, 0);
+  visibility: visible;
+}
+
+.hovereffect p.icon-links a span:before {
+  display: inline-block;
+  padding: 8px 10px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  animation: spin 0.6s ease-in-out;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+.hovereffect:hover .overlay,
+.hovereffect:hover h2,
+.hovereffect:hover p.icon-links a {
+  -webkit-transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0);
+}
+
+.card-body p {
+  font-weight: lighter;
+  font-family: sans-serif;
+  font-size: 16px;
+  color: #444;
+}
